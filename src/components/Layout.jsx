@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
+import { RepoFooter } from './RepoFooter'
 
 export function Layout() {
   const { user, profile, signOut } = useAuth()
@@ -43,6 +44,7 @@ export function Layout() {
       <main className="content">
         <Outlet />
       </main>
+      <RepoFooter />
     </div>
   )
 }

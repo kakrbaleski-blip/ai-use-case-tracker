@@ -134,10 +134,13 @@ ai-use-case-tracker/
 ```
 VITE_SUPABASE_URL=
 VITE_SUPABASE_ANON_KEY=
+VITE_DEMO_MANAGER_EMAIL=
+VITE_DEMO_MANAGER_PASSWORD=
 ```
 
 - `VITE_SUPABASE_URL` holds the project URL.
 - `VITE_SUPABASE_ANON_KEY` holds the public browser key (the publishable/anon key). It is safe in the browser only because RLS protects the data.
+- `VITE_DEMO_MANAGER_EMAIL` / `VITE_DEMO_MANAGER_PASSWORD` are the dedicated demo manager account shown on the login page for graders. They are **public** (displayed on the page and bundled into the JavaScript), so use them only for a throwaway demo account, never a real one. If either is blank, the Demo manager section is hidden.
 
 - `.env` must be listed in `.gitignore`. Never commit real values.
 - Set the same two variables in Netlify: Site settings → Environment variables.

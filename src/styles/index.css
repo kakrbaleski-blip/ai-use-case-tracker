@@ -93,8 +93,11 @@ a { color: var(--accent); }
 /* Auth pages */
 .auth-page {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
   padding: 1rem;
 }
 .auth-card {
@@ -240,3 +243,32 @@ textarea { resize: vertical; }
 .data-table th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table .num { text-align: right; }
+
+/* Demo manager access (login page) */
+.demo-access {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-style: dashed;
+  border-color: var(--accent);
+}
+.demo-access h2 { font-size: 1rem; }
+.demo-access p { margin: 0; }
+.demo-access dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.75rem; }
+.demo-access dt { font-weight: 600; }
+.demo-access dd { margin: 0; overflow-wrap: anywhere; }
+.demo-access code {
+  font-size: 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  user-select: all;
+}
+
+/* Footer */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app .content { flex: 1; width: 100%; }
+.repo-footer { text-align: center; padding: 1.25rem 1rem; font-size: 0.9rem; }
