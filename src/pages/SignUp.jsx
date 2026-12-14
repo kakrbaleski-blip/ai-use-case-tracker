@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
+import { RepoFooter } from '../components/RepoFooter'
 
 const MIN_PASSWORD_LENGTH = 6 // Supabase's default minimum
 
@@ -52,6 +53,7 @@ export function SignUp() {
           </p>
           <Link className="button" to="/login">Go to login</Link>
         </div>
+        <RepoFooter />
       </div>
     )
   }
@@ -92,6 +94,7 @@ export function SignUp() {
           Already have an account? <Link to="/login">Log in</Link>
         </p>
       </form>
+      <RepoFooter />
     </div>
   )
 }

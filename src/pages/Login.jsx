@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
+import { DemoManagerAccess } from '../components/DemoManagerAccess'
+import { RepoFooter } from '../components/RepoFooter'
 
 export function Login() {
   const { signIn } = useAuth()
@@ -54,6 +56,16 @@ export function Login() {
           No account yet? <Link to="/signup">Sign up</Link>
         </p>
       </form>
+
+      <DemoManagerAccess
+        onUse={(demo) => {
+          setEmail(demo.email)
+          setPassword(demo.password)
+          setError('')
+        }}
+      />
+
+      <RepoFooter />
     </div>
   )
 }
