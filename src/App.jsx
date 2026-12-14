@@ -1,9 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { RedirectIfSignedIn, RequireAuth } from './components/RouteGuards'
+import { EditUseCase } from './pages/EditUseCase'
 import { Login } from './pages/Login'
 import { MyUseCases } from './pages/MyUseCases'
+import { NewUseCase } from './pages/NewUseCase'
 import { SignUp } from './pages/SignUp'
+import { UseCaseDetail } from './pages/UseCaseDetail'
 
 export default function App() {
   return (
@@ -16,6 +19,9 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
           <Route path="/" element={<MyUseCases />} />
+          <Route path="/use-cases/new" element={<NewUseCase />} />
+          <Route path="/use-cases/:id" element={<UseCaseDetail />} />
+          <Route path="/use-cases/:id/edit" element={<EditUseCase />} />
         </Route>
       </Route>
 

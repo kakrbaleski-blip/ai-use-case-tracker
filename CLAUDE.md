@@ -64,7 +64,7 @@ The row is created by a trigger on `auth.users` insert. Users can read their own
 | `problem` | `text` | the problem it solves, not null |
 | `ai_tool` | `text` | not null |
 | `department_id` | `uuid` | references `departments(id)`, not null |
-| `hours_saved_per_week` | `numeric(5,1)` | not null, `>= 0` |
+| `hours_saved_per_week` | `numeric` | not null, `>= 0`; any decimals, no upper limit |
 | `status` | `text` | one of `'Idea'`, `'Testing'`, `'In use'`, `'Rejected'`; default `'Idea'`; **manager-only** |
 | `manager_comment` | `text` | nullable; **manager-only** |
 | `created_at` | `timestamptz` | default `now()` |
@@ -94,16 +94,20 @@ ai-use-case-tracker/
 │   ├── main.jsx
 │   ├── App.jsx               # routes
 │   ├── lib/
-│   │   └── supabase.js       # single Supabase client (URL + anon key)
+│   │   ├── supabase.js       # single Supabase client (URL + anon key)
+│   │   └── useCases.js       # AI tool list, insert/update/delete helpers
 │   ├── context/
 │   │   ├── auth-context.js   # AuthContext + useAuth() hook
 │   │   └── AuthProvider.jsx  # session + profile (role), signUp/signIn/signOut
-│   ├── components/           # shared UI: forms, tables, filters, StatusBadge
+│   ├── components/           # shared UI: UseCaseForm, StatusBadge, route guards
+│   ├── hooks/                # useDepartments, useOwnUseCase
 │   ├── pages/
 │   │   ├── Login.jsx
 │   │   ├── SignUp.jsx        # full name, email, password
-│   │   ├── MyUseCases.jsx    # employee list + create/edit/delete
-│   │   ├── UseCaseForm.jsx
+│   │   ├── MyUseCases.jsx    # own entries, newest first, edit/delete
+│   │   ├── NewUseCase.jsx    # /use-cases/new
+│   │   ├── UseCaseDetail.jsx # /use-cases/:id (view + delete)
+│   │   ├── EditUseCase.jsx   # /use-cases/:id/edit
 │   │   └── ManagerDashboard.jsx  # all entries, filters, review, hours total
 │   └── styles/
 ├── supabase/
