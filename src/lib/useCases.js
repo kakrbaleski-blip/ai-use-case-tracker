@@ -1,8 +1,6 @@
 import { supabase } from './supabase'
 
-export const AI_TOOLS = ['ChatGPT', 'Claude', 'Copilot', 'Gemini', 'Other']
-
-export const STATUSES = ['Idea', 'Testing', 'In use', 'Rejected']
+export { AI_TOOLS, STATUSES } from './constants'
 
 // Columns an employee may read on their own entries.
 export const USE_CASE_COLUMNS =

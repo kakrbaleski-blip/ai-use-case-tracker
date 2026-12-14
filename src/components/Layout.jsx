@@ -24,7 +24,12 @@ export function Layout() {
           <span className="brand">AI Use Case Tracker</span>
           <nav>
             <NavLink to="/" end>My use cases</NavLink>
-            {profile?.role === 'manager' && <NavLink to="/review">Review</NavLink>}
+            {profile?.role === 'manager' && (
+              <>
+                <NavLink to="/review">Review</NavLink>
+                <NavLink to="/dashboard">Dashboard</NavLink>
+              </>
+            )}
           </nav>
         </div>
         <div className="topbar-user">

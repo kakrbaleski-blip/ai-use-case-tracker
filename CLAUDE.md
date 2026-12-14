@@ -22,7 +22,11 @@ An academy project. Employees record how they use AI at work, and a manager revi
 - Can view all entries.
 - Can filter entries by status and by department.
 - Can set the status to **Idea**, **Testing**, **In use** or **Rejected**, and leave a comment.
-- The manager dashboard's weekly hours saved total counts **only entries with status In use**.
+- Managers have a **Dashboard** (`/dashboard`) built from the live `use_cases` rows:
+  - Total weekly hours saved, and weekly hours by department: **only entries with status In use**, decimals kept exactly (no rounding).
+  - Count of entries in each of the four statuses, and AI tools ranked by number of entries: **all entries, every status**.
+  - Empty data shows 0 (every status and department is listed), never a blank.
+- Review and Dashboard are manager-only pages behind the `RequireManager` guard. The header shows them only to managers.
 
 ### Security
 - Permissions are enforced **in Supabase**, not just in the UI. Hiding a button in React does not count as protection.
@@ -95,11 +99,13 @@ ai-use-case-tracker/
 │   ├── App.jsx               # routes
 │   ├── lib/
 │   │   ├── supabase.js       # single Supabase client (URL + anon key)
-│   │   └── useCases.js       # AI tool list, insert/update/delete helpers
+│   │   ├── constants.js      # AI_TOOLS, STATUSES
+│   │   ├── useCases.js       # insert/update/delete/review helpers
+│   │   └── dashboardMetrics.js # pure metric functions + exact decimal sums
 │   ├── context/
 │   │   ├── auth-context.js   # AuthContext + useAuth() hook
 │   │   └── AuthProvider.jsx  # session + profile (role), signUp/signIn/signOut
-│   ├── components/           # shared UI: UseCaseForm, ReviewForm, StatusBadge, route guards
+│   ├── components/           # shared UI: UseCaseForm, ReviewForm, StatCard, StatusBadge, route guards
 │   ├── hooks/                # useDepartments, useOwnUseCase
 │   ├── pages/
 │   │   ├── Login.jsx
@@ -110,14 +116,16 @@ ai-use-case-tracker/
 │   │   ├── EditUseCase.jsx   # /use-cases/:id/edit
 │   │   ├── ReviewUseCases.jsx # /review (managers): all entries, status +
 │   │   │                     # department filters, review via review_use_case()
-│   │   └── ManagerDashboard.jsx  # hours-saved total for In use entries (later step)
+│   │   └── Dashboard.jsx     # /dashboard (managers): hours, status counts, AI tool ranking
 │   └── styles/
 ├── supabase/
 │   ├── config.toml
 │   ├── migrations/           # timestamped SQL migrations
 │   └── seed.sql              # sample departments
 └── .claude/
-    └── skills/               # custom Claude Code skill, created during the dashboard step
+    └── skills/
+        └── new-dashboard-card/
+            └── SKILL.md      # how to add a dashboard metric (define, calculate, zero state, verify)
 ```
 
 ## Environment variables
@@ -169,5 +177,6 @@ npx supabase db reset               # optional: rebuild local DB from migrations
 3. Database: explain the permission options, get a decision, then write the migrations and seed data
 4. Auth: sign up / sign in, profile loading, role-based routing
 5. Employee entries: create, list, edit, delete, with read-only status and comment
-6. Manager dashboard: **create a custom Claude Code skill in `.claude/skills/` first and use it for this step**. The dashboard covers all entries, status and department filters, review (status + comment), and the hours-saved total for In use entries only.
-7. Deploy to Netlify and do an end-to-end permissions check with an employee account and a manager account
+6. Manager review page (`/review`): all entries, status + department filters, review through `review_use_case()`.
+7. Manager dashboard (`/dashboard`): built with the project skill `.claude/skills/new-dashboard-card/SKILL.md`. **Use that skill whenever you add or change a dashboard metric.**
+8. Deploy to Netlify and do an end-to-end permissions check with an employee account and a manager account
