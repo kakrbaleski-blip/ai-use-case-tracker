@@ -87,18 +87,21 @@ ai-use-case-tracker/
 ├── index.html
 ├── package.json
 ├── vite.config.js
-├── netlify.toml              # build command, publish dir, SPA redirect
+├── netlify.toml              # build command, publish dir
 ├── public/
+│   └── _redirects            # SPA fallback: /* /index.html 200
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx               # routes
 │   ├── lib/
 │   │   └── supabase.js       # single Supabase client (URL + anon key)
 │   ├── context/
-│   │   └── AuthContext.jsx   # session + profile (role)
+│   │   ├── auth-context.js   # AuthContext + useAuth() hook
+│   │   └── AuthProvider.jsx  # session + profile (role), signUp/signIn/signOut
 │   ├── components/           # shared UI: forms, tables, filters, StatusBadge
 │   ├── pages/
 │   │   ├── Login.jsx
+│   │   ├── SignUp.jsx        # full name, email, password
 │   │   ├── MyUseCases.jsx    # employee list + create/edit/delete
 │   │   ├── UseCaseForm.jsx
 │   │   └── ManagerDashboard.jsx  # all entries, filters, review, hours total
@@ -128,12 +131,13 @@ VITE_SUPABASE_ANON_KEY=
 ## Local development
 
 ```bash
+# Requires Node.js (installed user-only in ~/.local/node, on PATH via ~/.zshrc)
 npm install              # install dependencies
 cp .env.example .env     # then fill in the URL and anon key
 npm run dev              # start Vite dev server (http://localhost:5173)
 npm run build            # production build to dist/
 npm run preview          # serve the production build locally
-npm run lint             # ESLint
+npm run lint             # oxlint (Vite's default linter)
 
 # Supabase CLI
 npx supabase login
@@ -149,7 +153,7 @@ npx supabase db reset               # optional: rebuild local DB from migrations
 - `main` must always be deployable, because Netlify deploys every push to it.
 - Each feature gets its own branch (for example `feat/auth`, `feat/use-case-crud`, `feat/manager-dashboard`) and a GitHub pull request into `main`. Never commit directly to `main`.
 - Before opening a PR, run `npm run build` and `npm run lint`, and make sure they pass.
-- Netlify settings: build command `npm run build`, publish directory `dist`, plus an SPA fallback redirect (`/* /index.html 200`) in `netlify.toml`.
+- Netlify settings: build command `npm run build`, publish directory `dist`, plus the SPA fallback redirect `/* /index.html 200` in `public/_redirects` (Vite copies it into `dist/`).
 - Apply database migrations (`supabase db push`) before merging any frontend change that depends on them.
 
 ## Planned steps
