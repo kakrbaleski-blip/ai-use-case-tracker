@@ -99,7 +99,7 @@ ai-use-case-tracker/
 │   ├── context/
 │   │   ├── auth-context.js   # AuthContext + useAuth() hook
 │   │   └── AuthProvider.jsx  # session + profile (role), signUp/signIn/signOut
-│   ├── components/           # shared UI: UseCaseForm, StatusBadge, route guards
+│   ├── components/           # shared UI: UseCaseForm, ReviewForm, StatusBadge, route guards
 │   ├── hooks/                # useDepartments, useOwnUseCase
 │   ├── pages/
 │   │   ├── Login.jsx
@@ -108,7 +108,9 @@ ai-use-case-tracker/
 │   │   ├── NewUseCase.jsx    # /use-cases/new
 │   │   ├── UseCaseDetail.jsx # /use-cases/:id (view + delete)
 │   │   ├── EditUseCase.jsx   # /use-cases/:id/edit
-│   │   └── ManagerDashboard.jsx  # all entries, filters, review, hours total
+│   │   ├── ReviewUseCases.jsx # /review (managers): all entries, status +
+│   │   │                     # department filters, review via review_use_case()
+│   │   └── ManagerDashboard.jsx  # hours-saved total for In use entries (later step)
 │   └── styles/
 ├── supabase/
 │   ├── config.toml

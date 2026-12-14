@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/auth-context'
 
 export function Layout() {
@@ -20,7 +20,13 @@ export function Layout() {
   return (
     <div className="app">
       <header className="topbar">
-        <span className="brand">AI Use Case Tracker</span>
+        <div className="topbar-nav">
+          <span className="brand">AI Use Case Tracker</span>
+          <nav>
+            <NavLink to="/" end>My use cases</NavLink>
+            {profile?.role === 'manager' && <NavLink to="/review">Review</NavLink>}
+          </nav>
+        </div>
         <div className="topbar-user">
           <span>{profile?.full_name || user?.email}</span>
           {profile?.role && <span className="badge">{profile.role}</span>}
