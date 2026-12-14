@@ -23,3 +23,13 @@ export function RedirectIfSignedIn() {
   if (user) return <Navigate to="/" replace />
   return <Outlet />
 }
+
+// Managers only. Others are sent back to My use cases. This only hides the
+// page: the database itself refuses reviews from non-managers.
+export function RequireManager() {
+  const { profile, loading } = useAuth()
+
+  if (loading) return <Loading />
+  if (profile?.role !== 'manager') return <Navigate to="/" replace />
+  return <Outlet />
+}
