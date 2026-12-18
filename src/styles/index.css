@@ -272,3 +272,152 @@ textarea { resize: vertical; }
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .app .content { flex: 1; width: 100%; }
 .repo-footer { text-align: center; padding: 1.25rem 1rem; font-size: 0.9rem; }
+
+/* =====================================================================
+   Login page redesign — every rule is scoped to .login-page
+   ===================================================================== */
+.login-page {
+  /* Light panel regardless of the system colour scheme. */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #5d6878;
+  --border: #dde2e8;
+  --accent: #2f5bd3;
+  --accent-text: #ffffff;
+  --error: #b42318;
+
+  color-scheme: light;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.login-page .login-main {
+  display: flex;
+  justify-content: center;
+  padding: clamp(2rem, 6vh, 4.5rem) clamp(1rem, 4vw, 3rem);
+}
+.login-page .login-inner {
+  width: 100%;
+  max-width: 440px;
+  margin: auto 0; /* centred vertically when it fits, scrolls when it doesn't */
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.login-page .login-wordmark {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.login-page .login-wordmark-mark {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.login-page .login-form { display: flex; flex-direction: column; gap: 1.1rem; }
+.login-page .login-heading h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+.login-page .login-heading p { margin: 0.35rem 0 0; color: var(--muted); }
+
+.login-page .login-field { gap: 0.4rem; font-size: 0.92rem; font-weight: 600; }
+.login-page .login-field input {
+  padding: 0.7rem 0.85rem;
+  background: var(--surface);
+  border-radius: 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.login-page .login-field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.login-page .login-submit {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  transition: filter 150ms ease;
+}
+.login-page .login-submit:not(:disabled):hover { filter: brightness(1.08); }
+.login-page .login-submit:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 2px; }
+
+.login-page .login-signup { margin: 0; text-align: center; font-size: 0.92rem; color: var(--muted); }
+
+/* Demo manager: compact secondary panel */
+.login-page .demo-access {
+  max-width: none;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 60%, var(--bg));
+}
+.login-page .demo-access h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.login-page .demo-access dl { font-size: 0.88rem; }
+.login-page .demo-access code { background: var(--surface); }
+.login-page .demo-access .button {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.login-page .repo-footer { padding: 0; text-align: left; }
+
+/* Photo: right half, edge to edge, stays in view while the form scrolls */
+.login-page .login-photo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #c9d3dd; /* shown while the photo loads */
+}
+.login-page .login-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mobile: no photo, form uses the full width */
+@media (max-width: 860px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-page .login-photo { display: none; }
+  .login-page .login-inner { max-width: none; margin: 0; }
+}
+
+/* Entrance motion */
+@keyframes login-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes login-photo-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: none; }
+}
+.login-page .login-inner > * { animation: login-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.login-page .login-inner > :nth-child(2) { animation-delay: 70ms; }
+.login-page .login-inner > :nth-child(3) { animation-delay: 140ms; }
+.login-page .login-inner > :nth-child(4) { animation-delay: 210ms; }
+.login-page .login-photo img { animation: login-photo-in 900ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page .login-inner > *,
+  .login-page .login-photo img { animation: none; }
+  .login-page .login-field input,
+  .login-page .login-submit { transition: none; }
+}
