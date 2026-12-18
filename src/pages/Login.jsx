@@ -4,6 +4,9 @@ import { useAuth } from '../context/auth-context'
 import { DemoManagerAccess } from '../components/DemoManagerAccess'
 import { RepoFooter } from '../components/RepoFooter'
 
+const LOGIN_PHOTO_URL =
+  'https://cdn.21st.dev/assets/mirror/77/77284ad97d21e0dee793a11589164ab18f735a615b2cb38498848185ff58da92.jpg'
+
 export function Login() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
@@ -29,43 +32,58 @@ export function Login() {
   }
 
   return (
-    <div className="auth-page">
-      <form className="card auth-card" onSubmit={handleSubmit}>
-        <h1>Log in</h1>
-        <p className="muted">AI Use Case Tracker</p>
+    <div className="login-page">
+      <main className="login-main">
+        <div className="login-inner">
+          <p className="login-wordmark">
+            <span className="login-wordmark-mark" aria-hidden="true" />
+            AI Use Case Tracker
+          </p>
 
-        <label>
-          Email
-          <input type="email" autoComplete="email" required value={email}
-            onChange={(e) => setEmail(e.target.value)} />
-        </label>
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="login-heading">
+              <h1>Welcome</h1>
+              <p>Log in to record and review how your team uses AI.</p>
+            </div>
 
-        <label>
-          Password
-          <input type="password" autoComplete="current-password" required value={password}
-            onChange={(e) => setPassword(e.target.value)} />
-        </label>
+            <label className="login-field">
+              <span>Email</span>
+              <input type="email" autoComplete="email" required value={email}
+                onChange={(e) => setEmail(e.target.value)} />
+            </label>
 
-        {error && <p className="error" role="alert">{error}</p>}
+            <label className="login-field">
+              <span>Password</span>
+              <input type="password" autoComplete="current-password" required value={password}
+                onChange={(e) => setPassword(e.target.value)} />
+            </label>
 
-        <button type="submit" className="button" disabled={submitting}>
-          {submitting ? 'Logging in…' : 'Log in'}
-        </button>
+            {error && <p className="error" role="alert">{error}</p>}
 
-        <p className="muted small">
-          No account yet? <Link to="/signup">Sign up</Link>
-        </p>
-      </form>
+            <button type="submit" className="button login-submit" disabled={submitting}>
+              {submitting ? 'Logging in…' : 'Log in'}
+            </button>
 
-      <DemoManagerAccess
-        onUse={(demo) => {
-          setEmail(demo.email)
-          setPassword(demo.password)
-          setError('')
-        }}
-      />
+            <p className="login-signup">
+              No account yet? <Link to="/signup">Sign up</Link>
+            </p>
+          </form>
 
-      <RepoFooter />
+          <DemoManagerAccess
+            onUse={(demo) => {
+              setEmail(demo.email)
+              setPassword(demo.password)
+              setError('')
+            }}
+          />
+
+          <RepoFooter />
+        </div>
+      </main>
+
+      <div className="login-photo" aria-hidden="true">
+        <img src={LOGIN_PHOTO_URL} alt="" decoding="async" />
+      </div>
     </div>
   )
 }
